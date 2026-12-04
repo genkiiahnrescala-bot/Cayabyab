@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories & Moments</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #faf5f0;
+    color: #5d4840;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #faf5f0;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: #a87979;
+}
+
+nav ul {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #705a50;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #c28d96;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 420px;
+    margin: 20px 5%;
+    border-radius: 25px;
+    background:
+    linear-gradient(rgba(70,45,40,0.30),rgba(70,45,40,0.30)),
+    url('cover.jpg') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero p {
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 75px);
+    font-weight: 400;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 75px 20px 40px;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+}
+
+.intro p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    color: #a58b7d;
+}
+
+.line {
+    width: 55px;
+    height: 2px;
+    background: #c99d9d;
+    margin: 22px auto;
+}
+
+/* FEATURED */
+
+.featured {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 35px;
+    margin: 30px 10%;
+    align-items: center;
+}
+
+.featured img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.featured-text {
+    padding: 20px;
+}
+
+.featured-text small {
+    letter-spacing: 4px;
+    color: #bd9292;
+}
+
+.featured-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.featured-text p {
+    line-height: 2;
+    font-size: 13px;
+    color: #927b70;
+}
+
+/* GALLERY */
+
+.gallery-title {
+    text-align: center;
+    padding: 80px 20px 35px;
+}
+
+.gallery-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+}
+
+.gallery-title p {
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+    color: #a58b7d;
+}
+
+.gallery {
+    columns: 3;
+    column-gap: 22px;
+    padding: 0 8%;
+}
+
+.photo {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 22px;
+    break-inside: avoid;
+    border-radius: 5px;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    transition: 0.6s;
+}
+
+.photo:hover img {
+    transform: scale(1.06);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px 15px 18px;
+    background: linear-gradient(transparent,rgba(0,0,0,0.6));
+    color: white;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.photo:hover .overlay {
+    opacity: 1;
+}
+
+.overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 20px;
+}
+
+/* QUOTE */
+
+.quote {
+    text-align: center;
+    padding: 100px 20px;
+    background: #f0e4dc;
+    margin-top: 90px;
+}
+
+.quote h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 30px;
+}
+
+.quote p {
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px;
+    text-align: center;
+    background: #70574e;
+    color: #f8eee8;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 750px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    .featured {
+        grid-template-columns: 1fr;
+        margin: 20px 7%;
+    }
+
+    .gallery {
+        columns: 2;
+        padding: 0 5%;
+    }
+}
+
+@media(max-width: 450px) {
+    .gallery {
+        columns: 1;
+    }
+}
+
+/* DROPDOWN */
+
+nav ul li {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 170px;
+    gap: 0;
+
+    background: #fffaf6;
+    padding: 10px 0;
+
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(93, 72, 64, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: 0.3s ease;
+
+    z-index: 1000;
+}
+
+/* DROPDOWN LINKS */
+
+.dropdown-menu li {
+    width: 100%;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 13px 18px;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.dropdown-menu a:hover {
+    background: #f0e4dc;
+    color: #c28d96;
+    padding-left: 25px;
+}
+
+/* SHOW DROPDOWN ON HOVER */
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">ma belle. ♡</div>
+
+    <ul>
+        <li><a href="Sample_Animation.html">HOME</a></li>
+		<li><a href="About_Me.html">ABOUT</a></li>
+		
+        <li class="dropdown">
+            <a href="gallery.html">GALLERY ▾</a>
+
+            <ul class="dropdown-menu">
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#gallery-title">Gallery</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <p>A COLLECTION OF BEAUTIFUL MOMENTS</p>
+    <h1>Memories & Moments</h1>
+    <h2>Every picture tells a story.</h2>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+    <h2>Welcome to My Gallery</h2>
+    <div class="line"></div>
+    <p>A LITTLE CORNER OF MY WORLD</p>
+</section>
+
+<!-- FEATURED SECTION -->
+<section class="featured" id="featured">
+
+    <img src="cab2.jpg" alt="Featured memory">
+
+    <div class="featured-text">
+        <small>✧ THE LITTLE THINGS ✧</small>
+
+        <h2>Moments worth remembering.</h2>
+
+        <p>
+        Life is made up of little moments that deserve
+        to be remembered. This gallery is a collection
+        of my favorite memories, special experiences,
+        and beautiful things that make life meaningful.
+        </p>
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-title" id="gallery-title">
+    <h2>The Gallery</h2>
+    <p>CAPTURING LIFE, ONE FRAME AT A TIME</p>
+    <div class="line"></div>
+</section>
+
+<div class="gallery">
+
+    <div class="photo">
+        <img src="cab1.jpg" alt="Memory 1">
+        <div class="overlay"><h3>Sweet Memories</h3></div>
+    </div>
+
+    <div class="photo">
+        <img src="cab2.jpg" alt="Memory 2">
+        <div class="overlay"><h3>Little Moments</h3></div>
+    </div>
+
+    <div class="photo">
+        <img src="cab3.jpg" alt="Memory 3">
+        <div class="overlay"><h3>Beautiful Days</h3></div>
+    </div>
+
+    <div class="photo">
+        <img src="cab4.jpg" alt="Memory 4">
+        <div class="overlay"><h3>My Favorites</h3></div>
+    </div>
+
+    <div class="photo">
+        <img src="cab5.jpg" alt="Memory 5">
+        <div class="overlay"><h3>Golden Moments</h3></div>
+    </div>
+
+</div>
+
+<!-- QUOTE -->
+<section class="quote">
+    <h2>"Collect moments, not things."</h2>
+    <p>♡ THANK YOU FOR VISITING MY LITTLE WORLD ♡</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 MA BELLE. | MADE WITH LOVE ♡
+</footer>
+
+</body>
+</html>
